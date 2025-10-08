@@ -5,9 +5,9 @@ import java.util.ArrayList;
 public class Product {
   private  int productId;
   private String productName;
-  private double productPrice;
+  private float productPrice;
 
-    public Product(int productId, String productName, double productPrice) {
+    public Product(int productId, String productName, float productPrice) {
         this.productId = productId;
         this.productName = productName;
         this.productPrice = productPrice;
@@ -25,11 +25,7 @@ public class Product {
         return productPrice;
     }
 
-    public ArrayList getInventory(){
 
-        ArrayList<Product> inventory = new ArrayList<Product>();
-        return inventory;
-    }
 
 
 
