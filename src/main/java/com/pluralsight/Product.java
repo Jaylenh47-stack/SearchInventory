@@ -25,10 +25,10 @@ public class Product {
         return productPrice;
     }
 
-
-
-
-
+    @Override
+    public String toString() {
+        return String.format("ID: %-10d  %-18s - Price: %-10.2f\n",productId, productName, productPrice);
+    }
 }
 
 
