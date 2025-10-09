@@ -8,6 +8,7 @@ import java.util.Scanner;
 
 public class Main {
 
+    private static ArrayList<Product> inventory = new ArrayList<Product>();
     public static void main(String[] args)  {
         Scanner scanner = new Scanner(System.in);
         //read from file and split the data
@@ -31,9 +32,9 @@ public class Main {
         System.out.println(mainMenu);
         int choice = scanner.nextInt();
         scanner.nextLine();
-        //todo make console helper functions for prompts
-        
 
+
+//todo: finish case 2,3 and 5 | loop the menu
         switch (choice) {
             case 1:
                 listAllProducts(inventory);
@@ -44,8 +45,8 @@ public class Main {
 //            case 3:
 //                priceSearch();
 //                break;
-//            case 4:
-//                addProduct();
+            case 4:
+                addProduct();
 //                break;
 //              case 5:
 //                quit();
@@ -58,7 +59,7 @@ public class Main {
         //read from file and split the data
         //create products from that data
         //append that data to inventory
-        ArrayList<Product> inventory = new ArrayList<Product>();
+
         try {
             FileReader fileReader = new FileReader("inventory.csv");
             BufferedReader bufReader = new BufferedReader(fileReader);
@@ -94,6 +95,21 @@ public class Main {
 
     }
 
+    public static void addProduct(){
+        int makeId = 0;
+        String makeName = "";
+        float makePrice = 0f;
+        //prompt user for Id, name, and price
+        makeId = ConsoleHelper.promptForInt("Enter the product ID: ");
+        makeName = ConsoleHelper.promptForString("Enter the name of the product: ");
+        makePrice = ConsoleHelper.promptForFloat("Enter the price of the product: ");
+
+        //create new product with new values
+        Product newProduct = new Product(makeId, makeName,makePrice);
+        inventory.add(newProduct);
+        listAllProducts(inventory);
+
+    }
 
 
 
